@@ -1,4 +1,4 @@
-# Game Store
+# SavePoint
 
 Frontend team project built with React and Vite.
 
