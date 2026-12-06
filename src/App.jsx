@@ -1,3 +1,10 @@
+import ThemeSwitcher from './shared/ThemeSwitcher';
+
 export default function App() {
-  return <h1>Game Store</h1>;
+  return (
+    <main>
+      <h1>Game Store</h1>
+      <ThemeSwitcher />
+    </main>
+  );
 }
