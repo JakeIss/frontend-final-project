@@ -1,7 +1,7 @@
-import { BrowserRouter, Routes, Route } from 'react-router'
-import MainLayout from './layouts/MainLayot/MainLayout'
-import ThemeSwitcher from './shared/ThemeSwitcher/ThemeSwitcher'
-import styles from './App.module.css'
+import { BrowserRouter, Routes, Route } from 'react-router';
+import MainLayout from './layouts/MainLayot/MainLayout';
+import ThemeSwitcher from './shared/ThemeSwitcher/ThemeSwitcher';
+import styles from './App.module.css';
 
 function HomePlaceholder() {
   return (
@@ -9,7 +9,7 @@ function HomePlaceholder() {
       <h1 className={styles.logo}>Save<span>Point</span></h1>
       <ThemeSwitcher />
     </div>
-  )
+  );
 }
 
 export default function App() {
@@ -21,5 +21,5 @@ export default function App() {
         </Route>
       </Routes>
     </BrowserRouter>
-  )
+  );
 }

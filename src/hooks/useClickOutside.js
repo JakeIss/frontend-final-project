@@ -1,15 +1,15 @@
-import { useEffect } from 'react'
+import { useEffect } from 'react';
 
 function useClickOutside(ref, handler) {
   useEffect(() => {
     const listener = (event) => {
       if (ref.current && !ref.current.contains(event.target)) {
-        handler()
+        handler();
       }
-    }
-    document.addEventListener('mousedown', listener)
-    return () => document.removeEventListener('mousedown', listener)
-  }, [ref, handler])
+    };
+    document.addEventListener('mousedown', listener);
+    return () => document.removeEventListener('mousedown', listener);
+  }, [ref, handler]);
 }
 
-export default useClickOutside
+export default useClickOutside;

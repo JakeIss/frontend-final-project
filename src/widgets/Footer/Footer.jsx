@@ -1,12 +1,12 @@
-import { Link } from 'react-router'
-import { ROUTES } from '../../constants/routes'
-import { FOOTER_COLUMNS } from '../../constants/navigation'
-import Logo from '../../shared/Logo/Logo'
-import styles from './Footer.module.css'
+import { Link } from 'react-router';
+import { ROUTES } from '../../constants/routes';
+import { FOOTER_COLUMNS } from '../../constants/navigation';
+import Logo from '../../shared/Logo/Logo';
+import styles from './Footer.module.css';
 
 function Footer() {
   // TODO: заменить на значение из AuthContext, когда будет авторизация
-  const isAuthenticated = false
+  const isAuthenticated = false;
 
   return (
     <footer className={styles.footer}>
@@ -53,7 +53,7 @@ function Footer() {
         </div>
       </div>
     </footer>
-  )
+  );
 }
 
-export default Footer
+export default Footer;

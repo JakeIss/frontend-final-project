@@ -1,4 +1,4 @@
-import { ROUTES } from './routes'
+import { ROUTES } from './routes';
 
 // requiresAuth: для гостей ссылка ведёт на страницу входа
 export const NAV_LINKS = [
@@ -6,7 +6,7 @@ export const NAV_LINKS = [
   { label: 'Store', to: ROUTES.STORE },
   { label: 'Deals', to: ROUTES.DEALS },
   { label: 'Library', to: ROUTES.LIBRARY, requiresAuth: true },
-]
+];
 
 // Если у пункта есть href, это внешняя ссылка, иначе внутренняя (to)
 export const FOOTER_COLUMNS = [
@@ -42,4 +42,4 @@ export const FOOTER_COLUMNS = [
       { label: 'GitHub', href: '#' },
     ],
   },
-]
+];

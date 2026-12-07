@@ -1,54 +1,54 @@
-import { useRef, useState } from 'react'
-import { Link, NavLink, useNavigate } from 'react-router'
-import { ROUTES } from '../../constants/routes'
-import { NAV_LINKS } from '../../constants/navigation'
-import useClickOutside from '../../hooks/useClickOutside'
-import Logo from '../../shared/Logo/Logo'
+import { useRef, useState } from 'react';
+import { Link, NavLink, useNavigate } from 'react-router';
+import { ROUTES } from '../../constants/routes';
+import { NAV_LINKS } from '../../constants/navigation';
+import useClickOutside from '../../hooks/useClickOutside';
+import Logo from '../../shared/Logo/Logo';
 import {
   SearchIcon,
   CloseIcon,
   HeartIcon,
   CartIcon,
   UserIcon,
-} from '../../shared/Icons/Icons'
-import styles from './Header.module.css'
+} from '../../shared/Icons/Icons';
+import styles from './Header.module.css';
 
 function Header() {
   // TODO: заменить на значение из AuthContext, когда будет авторизация
-  const isAuthenticated = false
+  const isAuthenticated = false;
 
-  const navigate = useNavigate()
-  const [isSearchOpen, setIsSearchOpen] = useState(false)
-  const [query, setQuery] = useState('')
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const navigate = useNavigate();
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-  const searchRef = useRef(null)
-  const menuRef = useRef(null)
+  const searchRef = useRef(null);
+  const menuRef = useRef(null);
 
-  useClickOutside(searchRef, () => setIsSearchOpen(false))
-  useClickOutside(menuRef, () => setIsMenuOpen(false))
+  useClickOutside(searchRef, () => setIsSearchOpen(false));
+  useClickOutside(menuRef, () => setIsMenuOpen(false));
 
   // Для гостей защищённые страницы ведут на вход
   const getTarget = (to, requiresAuth) =>
-    requiresAuth && !isAuthenticated ? ROUTES.LOGIN : to
+    requiresAuth && !isAuthenticated ? ROUTES.LOGIN : to;
 
   const handleSearchSubmit = (event) => {
-    event.preventDefault()
-    const trimmed = query.trim()
-    if (!trimmed) return
-    navigate(`${ROUTES.STORE}?q=${encodeURIComponent(trimmed)}`)
-    setIsSearchOpen(false)
-    setQuery('')
-  }
+    event.preventDefault();
+    const trimmed = query.trim();
+    if (!trimmed) return;
+    navigate(`${ROUTES.STORE}?q=${encodeURIComponent(trimmed)}`);
+    setIsSearchOpen(false);
+    setQuery('');
+  };
 
   const handleSearchKeyDown = (event) => {
-    if (event.key === 'Escape') setIsSearchOpen(false)
-  }
+    if (event.key === 'Escape') setIsSearchOpen(false);
+  };
 
   const handleLogout = () => {
     // TODO: подключить logout из AuthContext
-    setIsMenuOpen(false)
-  }
+    setIsMenuOpen(false);
+  };
 
   return (
     <header className={styles.header}>
@@ -162,7 +162,7 @@ function Header() {
         </div>
       </div>
     </header>
-  )
+  );
 }
 
-export default Header
+export default Header;

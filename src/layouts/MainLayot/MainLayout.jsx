@@ -1,7 +1,7 @@
-import { Outlet } from 'react-router'
-import Header from '../../widgets/Header/Header'
-import Footer from '../../widgets/Footer/Footer'
-import styles from './MainLayout.module.css'
+import { Outlet } from 'react-router';
+import Header from '../../widgets/Header/Header';
+import Footer from '../../widgets/Footer/Footer';
+import styles from './MainLayout.module.css';
 
 function MainLayout() {
   return (
@@ -12,7 +12,7 @@ function MainLayout() {
       </main>
       <Footer />
     </div>
-  )
+  );
 }
 
-export default MainLayout
+export default MainLayout;
