@@ -1,0 +1,185 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition: border-color 180ms ease, transform 180ms ease;
+}
+
+.card:hover {
+  border-color: var(--color-accent-text);
+  transform: translateY(-3px);
+}
+
+.artwork {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.coverLink, .cover, .placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cover {
+  object-fit: cover;
+  transition: transform 220ms ease;
+}
+
+.card:hover .cover {
+  transform: scale(1.035);
+}
+
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.discount, .wishlist {
+  position: absolute;
+  top: 10px;
+}
+
+.discount {
+  left: 10px;
+  padding: 5px 8px;
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.wishlist, .cart {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.wishlist {
+  right: 10px;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.wishlist:hover, .wishlist[aria-pressed='true'] {
+  color: var(--color-accent-text);
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 9px;
+  padding: 14px;
+}
+
+.meta, .bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.meta {
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.genre {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.rating svg {
+  color: var(--color-accent-text);
+}
+
+.title {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.title a:hover {
+  color: var(--color-accent-text);
+}
+
+.bottom {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.prices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.oldPrice {
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.price {
+  color: var(--color-accent-text);
+  font-size: 18px;
+}
+
+.cart {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.cart:hover {
+  background: var(--color-accent-hover);
+}
+
+.card a:focus-visible, .card button:focus-visible {
+  outline: 2px solid var(--color-accent-text);
+  outline-offset: -3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .cover {
+    transition: none;
+  }
+
+  .card:hover, .card:hover .cover {
+    transform: none;
+  }
+}
