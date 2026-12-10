@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from 'react-router';
 import MainLayout from './layouts/MainLayot/MainLayout';
 import ThemeSwitcher from './shared/ThemeSwitcher/ThemeSwitcher';
 import styles from './App.module.css';
+import HomePage from './pages/HomePage/HomePage.jsx';
 
 function HomePlaceholder() {
   return (
@@ -17,7 +18,7 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route element={<MainLayout />}>
-          <Route path="/" element={<HomePlaceholder />} />
+        <Route path="/" element={<HomePage />} />
         </Route>
       </Routes>
     </BrowserRouter>
