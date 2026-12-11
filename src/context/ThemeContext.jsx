@@ -7,7 +7,7 @@ const DEFAULT_THEME = 'volt';
 export const THEMES = [
   { id: 'volt', label: 'Black & Volt' },
   { id: 'cherry', label: 'Black & Cherry' },
-  { id: 'light', label: 'Bone & Volt' },
+  { id: 'light', label: 'Light & Cobalt' },
 ];
 
 function isValidTheme(theme) {
