@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Gamepad2, Heart, ShoppingCart, Star } from 'lucide-react';
+import { Link } from 'react-router';
+import { GamepadIcon, HeartIcon, CartIcon, StarIcon } from '../../../shared/Icons';
 import styles from './GameCard.module.css';
 
 export default function GameCard({
@@ -28,7 +28,7 @@ export default function GameCard({
             />
           ) : (
             <div className={styles.placeholder} aria-hidden="true">
-              <Gamepad2 size={40} />
+              <GamepadIcon size={40} />
               <span>{game.title}</span>
             </div>
           )}
@@ -42,14 +42,14 @@ export default function GameCard({
             aria-label={`${isWishlisted ? 'Remove' : 'Add'} ${game.title} ${isWishlisted ? 'from' : 'to'} wishlist`}
             aria-pressed={isWishlisted}
           >
-            <Heart size={19} fill={isWishlisted ? 'currentColor' : 'none'} />
+            <HeartIcon />
           </button>
         )}
       </div>
       <div className={styles.content}>
         <div className={styles.meta}>
           <span className={styles.genre}>{game.genres.join(' / ')}</span>
-          <span className={styles.rating}><Star size={14} /> {game.rating.toFixed(1)}</span>
+          <span className={styles.rating}><StarIcon size={14} /> {game.rating.toFixed(1)}</span>
         </div>
         <h3 className={styles.title}><Link to={detailsPath}>{game.title}</Link></h3>
         <div className={styles.bottom}>
@@ -64,7 +64,7 @@ export default function GameCard({
               aria-label={`Add ${game.title} to cart`}
               onClick={() => onAddToCart(game.id)}
             >
-              <ShoppingCart size={19} />
+              <CartIcon />
             </button>
           )}
         </div>
