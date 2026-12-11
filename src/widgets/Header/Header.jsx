@@ -4,6 +4,7 @@ import { ROUTES } from '../../constants/routes';
 import { NAV_LINKS } from '../../constants/navigation';
 import useClickOutside from '../../hooks/useClickOutside';
 import Logo from '../../shared/Logo';
+import ThemeSwitcher from '../../shared/ThemeSwitcher';
 import {
   SearchIcon,
   CloseIcon,
@@ -110,6 +111,8 @@ function Header() {
           >
             <CartIcon />
           </Link>
+
+          <ThemeSwitcher />
 
           {isAuthenticated ? (
             <div className={styles.profile} ref={menuRef}>

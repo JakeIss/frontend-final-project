@@ -26,9 +26,6 @@ export default function HomePage() {
 
   return (
     <div className={styles.page}>
-      <div className={styles.themeControls}>
-        <ThemeSwitcher />
-      </div>
       {featured && (
         <section className={styles.carousel} aria-label="Featured games" aria-roledescription="carousel">
           <div className={styles.hero}>
