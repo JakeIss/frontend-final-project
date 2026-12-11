@@ -1,12 +1,12 @@
 import { Link } from 'react-router';
 import { ROUTES } from '../../constants/routes';
 import { FOOTER_COLUMNS } from '../../constants/navigation';
+import { useAuth } from '../../context/AuthContext';
 import Logo from '../../shared/Logo';
 import styles from './Footer.module.css';
 
 function Footer() {
-  // TODO: заменить на значение из AuthContext, когда будет авторизация
-  const isAuthenticated = false;
+  const { isAuthenticated } = useAuth();
 
   return (
     <footer className={styles.footer}>

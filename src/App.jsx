@@ -1,14 +1,32 @@
 import { BrowserRouter, Routes, Route } from 'react-router';
+import { ROUTES } from './constants/routes';
 import MainLayout from './layouts/MainLayot';
-import styles from './App.module.css';
+import GuestOnly from './layouts/GuestOnly';
+import RequireAuth from './layouts/RequireAuth';
 import HomePage from './pages/HomePage';
+import Register from './pages/Register';
+import Login from './pages/Login';
+import Placeholder from './pages/Placeholder';
+import styles from './App.module.css';
 
 export default function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route element={<MainLayout />}>
-        <Route path="/" element={<HomePage />} />
+          <Route path={ROUTES.HOME} element={<HomePage />} />
+
+          <Route element={<GuestOnly />}>
+            <Route path={ROUTES.REGISTER} element={<Register />} />
+            <Route path={ROUTES.LOGIN} element={<Login />} />
+          </Route>
+
+          <Route element={<RequireAuth />}>
+            <Route path={ROUTES.LIBRARY} element={<Placeholder title="Library" />} />
+            <Route path={ROUTES.WISHLIST} element={<Placeholder title="Wishlist" />} />
+            <Route path={ROUTES.CART} element={<Placeholder title="Cart" />} />
+            <Route path={ROUTES.PROFILE} element={<Placeholder title="Profile" />} />
+          </Route>
         </Route>
       </Routes>
     </BrowserRouter>
