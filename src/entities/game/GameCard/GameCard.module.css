@@ -183,3 +183,12 @@
     transform: none;
   }
 }
+
+.wishlist svg, .cart svg {
+  width: 19px;
+  height: 19px;
+}
+
+.wishlist[aria-pressed='true'] svg {
+  fill: currentColor;
+}
