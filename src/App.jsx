@@ -4,6 +4,7 @@ import MainLayout from './layouts/MainLayot';
 import GuestOnly from './layouts/GuestOnly';
 import RequireAuth from './layouts/RequireAuth';
 import HomePage from './pages/HomePage';
+import StorePage from './pages/StorePage';
 import Register from './pages/Register';
 import Login from './pages/Login';
 import Placeholder from './pages/Placeholder';
@@ -15,6 +16,7 @@ export default function App() {
       <Routes>
         <Route element={<MainLayout />}>
           <Route path={ROUTES.HOME} element={<HomePage />} />
+          <Route path={ROUTES.STORE} element={<StorePage />} />
 
           <Route element={<GuestOnly />}>
             <Route path={ROUTES.REGISTER} element={<Register />} />
