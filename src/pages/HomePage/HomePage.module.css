@@ -5,11 +5,6 @@
   color: var(--color-text);
 }
 
-.themeControls {
-  display: flex;
-  justify-content: flex-end;
-}
-
 .carousel {
   min-width: 0;
   display: grid;
