@@ -38,16 +38,16 @@
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --color-bg: #F2F1E8;
-  --color-surface: #FFFFFF;
-  --color-accent: #D5F542;
-  --color-accent-hover: #C3E52F;
-  --color-accent-text: #526500;
-  --color-on-accent: #181916;
-  --color-text: #181916;
-  --color-text-muted: #65665C;
-  --color-border: #DADBD0;
-  --color-control-border: #77796E;
-  --color-success: #166534;
-  --color-danger: #B91C1C;
+  --color-bg: #F3F4F8;
+  --color-surface: #FCFCFF;
+  --color-accent: #4355D9;
+  --color-accent-hover: #3545BF;
+  --color-accent-text: #3849C5;
+  --color-on-accent: #FFFFFF;
+  --color-text: #202432;
+  --color-text-muted: #60697B;
+  --color-border: #DDE1EA;
+  --color-control-border: #80899B;
+  --color-success: #0F766E;
+  --color-danger: #B42342;
 }
