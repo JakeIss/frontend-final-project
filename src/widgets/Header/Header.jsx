@@ -3,14 +3,14 @@ import { Link, NavLink, useNavigate } from 'react-router';
 import { ROUTES } from '../../constants/routes';
 import { NAV_LINKS } from '../../constants/navigation';
 import useClickOutside from '../../hooks/useClickOutside';
-import Logo from '../../shared/Logo/Logo';
+import Logo from '../../shared/Logo';
 import {
   SearchIcon,
   CloseIcon,
   HeartIcon,
   CartIcon,
   UserIcon,
-} from '../../shared/Icons/Icons';
+} from '../../shared/Icons';
 import styles from './Header.module.css';
 
 function Header() {

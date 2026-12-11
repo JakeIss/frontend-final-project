@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, Gamepad2, Star } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import ThemeSwitcher from '../../shared/ThemeSwitcher/ThemeSwitcher';
+import ThemeSwitcher from '../../shared/ThemeSwitcher';
 import { games } from '../../data/games';
-import GameCard from '../../entities/game/GameCard/GameCard.jsx';
+import GameCard from '../../entities/game/GameCard';
 import styles from './HomePage.module.css';
 
 const featuredGames = games.filter((game) => game.isFeatured);

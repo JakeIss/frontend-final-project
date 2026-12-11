@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { ROUTES } from '../../constants/routes';
 import { FOOTER_COLUMNS } from '../../constants/navigation';
-import Logo from '../../shared/Logo/Logo';
+import Logo from '../../shared/Logo';
 import styles from './Footer.module.css';
 
 function Footer() {
