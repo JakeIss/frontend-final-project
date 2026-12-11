@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router';
 import { ROUTES } from '../../constants/routes';
 import { NAV_LINKS } from '../../constants/navigation';
+import { useAuth } from '../../context/AuthContext';
 import useClickOutside from '../../hooks/useClickOutside';
 import Logo from '../../shared/Logo';
 import ThemeSwitcher from '../../shared/ThemeSwitcher';
@@ -11,12 +12,12 @@ import {
   HeartIcon,
   CartIcon,
   UserIcon,
+  ChevronDownIcon,
 } from '../../shared/Icons';
 import styles from './Header.module.css';
 
 function Header() {
-  // TODO: заменить на значение из AuthContext, когда будет авторизация
-  const isAuthenticated = false;
+  const { user, isAuthenticated, logout } = useAuth();
 
   const navigate = useNavigate();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -47,8 +48,9 @@ function Header() {
   };
 
   const handleLogout = () => {
-    // TODO: подключить logout из AuthContext
+    logout();
     setIsMenuOpen(false);
+    navigate(ROUTES.HOME);
   };
 
   return (
@@ -118,12 +120,21 @@ function Header() {
             <div className={styles.profile} ref={menuRef}>
               <button
                 type="button"
-                className={styles.avatar}
+                className={styles.profileButton}
                 onClick={() => setIsMenuOpen((prev) => !prev)}
                 aria-label="Open profile menu"
+                aria-haspopup="menu"
                 aria-expanded={isMenuOpen}
               >
-                <UserIcon />
+                <span className={styles.avatar}>
+                  <UserIcon />
+                </span>
+                <span className={styles.nickname}>{user.nickname}</span>
+                <span
+                  className={`${styles.chevron} ${isMenuOpen ? styles.chevronOpen : ''}`}
+                >
+                  <ChevronDownIcon />
+                </span>
               </button>
 
               {isMenuOpen && (

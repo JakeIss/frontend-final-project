@@ -1,0 +1,36 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.hintTitle {
+  margin: 0 0 4px;
+}
+
+.hintList {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.hintList li {
+  line-height: 1.5;
+}
+
+.success {
+  margin: 0 0 18px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-success);
+  border-radius: var(--radius-md);
+  color: var(--color-success);
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.formError {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: 14px;
+  text-align: center;
+}
