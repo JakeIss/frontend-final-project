@@ -7,6 +7,7 @@ import HomePage from './pages/HomePage';
 import Register from './pages/Register';
 import Login from './pages/Login';
 import Placeholder from './pages/Placeholder';
+import About from './pages/About';
 import styles from './App.module.css';
 
 export default function App() {
@@ -15,6 +16,7 @@ export default function App() {
       <Routes>
         <Route element={<MainLayout />}>
           <Route path={ROUTES.HOME} element={<HomePage />} />
+          <Route path={ROUTES.ABOUT} element={<About />} />
 
           <Route element={<GuestOnly />}>
             <Route path={ROUTES.REGISTER} element={<Register />} />
