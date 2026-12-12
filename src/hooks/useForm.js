@@ -11,7 +11,12 @@ function useForm(initialValues) {
     setErrors((prev) => ({ ...prev, [name]: '', form: '' }));
   };
 
-  return { values, errors, setErrors, handleChange };
+  const reset = () => {
+    setValues(initialValues);
+    setErrors({});
+  };
+
+  return { values, errors, setErrors, handleChange, reset };
 }
 
 export default useForm;

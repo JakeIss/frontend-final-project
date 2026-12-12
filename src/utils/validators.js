@@ -4,6 +4,12 @@ import {
   NICKNAME_MAX_LENGTH,
 } from '../constants/auth';
 import { AUTH_ERRORS } from '../constants/authMessages';
+import {
+  NAME_MIN_LENGTH,
+  MESSAGE_MIN_LENGTH,
+  MESSAGE_MAX_LENGTH,
+} from '../constants/contact';
+import { CONTACT_ERRORS } from '../constants/contactMessages';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const NICKNAME_REGEX = /^[A-Za-z0-9_]+$/;
@@ -59,4 +65,33 @@ export function validateLoginForm({ email, password }) {
     password: password ? '' : AUTH_ERRORS.PASSWORD_REQUIRED,
   };
   return Object.fromEntries(Object.entries(errors).filter(([, message]) => message));
+}
+
+export function validateContactName(value) {
+  const name = value.trim();
+  if (!name) return CONTACT_ERRORS.NAME_REQUIRED;
+  if (name.length < NAME_MIN_LENGTH) return CONTACT_ERRORS.NAME_LENGTH;
+  return '';
+}
+
+export function validateSubject(value) {
+  return value ? '' : CONTACT_ERRORS.SUBJECT_REQUIRED;
+}
+
+export function validateMessage(value) {
+  const message = value.trim();
+  if (!message) return CONTACT_ERRORS.MESSAGE_REQUIRED;
+  if (message.length < MESSAGE_MIN_LENGTH) return CONTACT_ERRORS.MESSAGE_MIN_LENGTH;
+  if (message.length > MESSAGE_MAX_LENGTH) return CONTACT_ERRORS.MESSAGE_MAX_LENGTH;
+  return '';
+}
+
+export function validateContactForm({ name, email, subject, message }) {
+  const errors = {
+    name: validateContactName(name),
+    email: validateEmail(email),
+    subject: validateSubject(subject),
+    message: validateMessage(message),
+  };
+  return Object.fromEntries(Object.entries(errors).filter(([, text]) => text));
 }

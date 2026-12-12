@@ -9,6 +9,7 @@ import Register from './pages/Register';
 import Login from './pages/Login';
 import Placeholder from './pages/Placeholder';
 import About from './pages/About';
+import Contact from './pages/Contact';
 import styles from './App.module.css';
 
 export default function App() {
@@ -18,6 +19,7 @@ export default function App() {
         <Route element={<MainLayout />}>
           <Route path={ROUTES.HOME} element={<HomePage />} />
           <Route path={ROUTES.ABOUT} element={<About />} />
+          <Route path={ROUTES.CONTACT} element={<Contact />} />
           <Route path={ROUTES.STORE} element={<StorePage />} />
 
           <Route element={<GuestOnly />}>
