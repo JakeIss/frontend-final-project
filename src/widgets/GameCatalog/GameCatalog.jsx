@@ -1,19 +1,32 @@
+import { useId } from 'react';
 import { useSearchParams } from 'react-router';
 import { games } from '../../data/games';
+import { CATALOG_PARAMS } from '../../constants/catalog';
+import { filterGames, getCatalogFilters, getGameGenres } from '../../utils/catalog';
 import GameCard from '../../entities/game/GameCard';
+import CatalogFilters from './CatalogFilters';
 import styles from './GameCatalog.module.css';
+
+const genres = getGameGenres(games);
 
 export default function GameCatalog() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const query = (searchParams.get('q') ?? '').trim();
-  const normalizedQuery = query.toLowerCase();
-  const visibleGames = games.filter((game) =>
-    game.title.toLowerCase().includes(normalizedQuery)
-  );
+  const searchId = useId();
+  const searchValue = searchParams.get('q') ?? '';
+  const filters = getCatalogFilters(searchParams, genres);
+  const visibleGames = filterGames(games, filters);
+  const hasFilters = CATALOG_PARAMS.some((key) => searchParams.has(key));
 
-  function clearSearch() {
+  function updateFilter(key, value) {
     const nextParams = new URLSearchParams(searchParams);
-    nextParams.delete('q');
+    if (value) nextParams.set(key, value);
+    else nextParams.delete(key);
+    setSearchParams(nextParams, { replace: key === 'q' });
+  }
+
+  function resetFilters() {
+    const nextParams = new URLSearchParams(searchParams);
+    CATALOG_PARAMS.forEach((key) => nextParams.delete(key));
     setSearchParams(nextParams);
   }
 
@@ -24,12 +37,34 @@ export default function GameCatalog() {
         <p>Discover your next favorite game.</p>
       </header>
 
+      <label className={styles.search}>
+        <span>Search games</span>
+        <input
+          type="search"
+          value={searchValue}
+          list={searchId}
+          placeholder="Search by title..."
+          onChange={(event) => updateFilter('q', event.target.value)}
+        />
+        <datalist id={searchId}>
+          {games.map((game) => <option key={game.id} value={game.title} />)}
+        </datalist>
+      </label>
+
+      <CatalogFilters
+        genres={genres}
+        filters={filters}
+        onChange={updateFilter}
+        onReset={resetFilters}
+        hasFilters={hasFilters}
+      />
+
       <div className={styles.toolbar}>
         <p role="status">
-          {query ? `${visibleGames.length} results for “${query}”` : `${visibleGames.length} games`}
+          {filters.q ? `${visibleGames.length} results for “${filters.q}”` : `${visibleGames.length} games`}
         </p>
-        {query && (
-          <button type="button" className={styles.clear} onClick={clearSearch}>
+        {filters.q && (
+          <button type="button" className={styles.clear} onClick={() => updateFilter('q', '')}>
             Clear search
           </button>
         )}
@@ -42,12 +77,10 @@ export default function GameCatalog() {
       ) : (
         <div className={styles.empty}>
           <h2>No games found</h2>
-          <p>Try a different game title using the search in the header.</p>
-          {query && (
-            <button type="button" className={styles.clear} onClick={clearSearch}>
-              Show all games
-            </button>
-          )}
+          <p>Try a different search or change your filters.</p>
+          <button type="button" className={styles.clear} onClick={resetFilters}>
+            Show all games
+          </button>
         </div>
       )}
     </section>
