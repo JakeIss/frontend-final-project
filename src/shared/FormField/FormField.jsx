@@ -13,6 +13,8 @@ function FormField({
   autoComplete,
   placeholder,
   disabled = false,
+  multiline = false,
+  rows = 6,
 }) {
   const id = useId();
   const errorId = `${id}-error`;
@@ -24,6 +26,9 @@ function FormField({
   const describedBy =
     [error && errorId, hint && hintId].filter(Boolean).join(' ') || undefined;
 
+  const Control = multiline ? 'textarea' : 'input';
+  const controlProps = multiline ? { rows } : { type: inputType };
+
   return (
     <div className={styles.field}>
       <label htmlFor={id} className={styles.label}>
@@ -31,10 +36,9 @@ function FormField({
       </label>
 
       <div className={styles.control}>
-        <input
+        <Control
           id={id}
           name={name}
-          type={inputType}
           value={value}
           onChange={onChange}
           autoComplete={autoComplete}
@@ -44,9 +48,11 @@ function FormField({
           aria-describedby={describedBy}
           className={[
             styles.input,
+            multiline ? styles.textarea : '',
             error ? styles.inputError : '',
             isPassword ? styles.inputWithToggle : '',
           ].join(' ')}
+          {...controlProps}
         />
 
         {isPassword && (
