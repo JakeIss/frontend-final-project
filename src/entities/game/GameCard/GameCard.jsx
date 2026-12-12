@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { GamepadIcon, HeartIcon, CartIcon, StarIcon } from '../../../shared/Icons';
+import { getGamePrice } from '../../../utils/catalog';
 import styles from './GameCard.module.css';
 
 export default function GameCard({
@@ -11,7 +12,7 @@ export default function GameCard({
   isWishlisted = false,
 }) {
   const [failedCover, setFailedCover] = useState(null);
-  const price = game.price * (1 - game.discount / 100);
+  const price = getGamePrice(game);
   const formatPrice = (value) => `$${value.toFixed(2)}`;
 
   return (
