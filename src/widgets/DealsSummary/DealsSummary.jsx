@@ -1,12 +1,10 @@
-import { games } from '../../data/games';
 import { getGamePrice } from '../../utils/catalog';
 import styles from './DealsSummary.module.css';
 
-const deals = games.filter((game) => game.discount > 0);
-const maxDiscount = Math.max(0, ...deals.map((game) => game.discount));
-const bestSaving = Math.max(0, ...deals.map((game) => game.price - getGamePrice(game)));
-
-export default function DealsSummary() {
+export default function DealsSummary({ games }) {
+  const deals = games.filter((game) => game.discount > 0);
+  const maxDiscount = Math.max(0, ...deals.map((game) => game.discount));
+  const bestSaving = Math.max(0, ...deals.map((game) => game.price - getGamePrice(game)));
   if (!deals.length) return null;
 
   return (

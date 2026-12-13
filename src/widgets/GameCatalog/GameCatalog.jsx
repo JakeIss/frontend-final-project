@@ -1,20 +1,15 @@
 import { useId } from 'react';
 import { useSearchParams } from 'react-router';
-import { games } from '../../data/games';
 import { CATALOG_PARAMS } from '../../constants/catalog';
 import { filterGames, getCatalogFilters, getGameGenres } from '../../utils/catalog';
 import GameCard from '../../entities/game/GameCard';
 import CatalogFilters from './CatalogFilters';
 import styles from './GameCatalog.module.css';
 
-const deals = games.filter((game) => game.discount > 0)
-  .sort((a, b) => b.discount - a.discount);
-const genres = getGameGenres(games);
-const dealGenres = getGameGenres(deals);
-
-export default function GameCatalog({ dealsOnly = false }) {
-  const catalog = dealsOnly ? deals : games;
-  const availableGenres = dealsOnly ? dealGenres : genres;
+export default function GameCatalog({ games, dealsOnly = false }) {
+  const catalog = dealsOnly ? games.filter((game) => game.discount > 0)
+    .sort((a, b) => b.discount - a.discount) : games;
+  const availableGenres = getGameGenres(catalog);
   const [searchParams, setSearchParams] = useSearchParams();
   const searchId = useId();
   const searchValue = searchParams.get('q') ?? '';
