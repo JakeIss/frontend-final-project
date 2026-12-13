@@ -198,3 +198,21 @@
 @media (prefers-reduced-motion: reduce) {
   .primary, .secondary, .carouselArrow, .slideIndicator::after { transition: none; }
 }
+
+/* Keep artwork and controls inside the viewport on narrow phones. */
+.heroContent { min-width: 0; }
+.actions a:focus-visible { outline: 2px solid var(--color-accent-text); outline-offset: 2px; }
+@media (max-width: 480px) {
+  .heroContent { padding: 20px; gap: 16px; }
+  .heroArtwork img { max-height: 240px; }
+  .actions { width: 100%; }
+  .actions a { flex: 1 1 130px; }
+  .slideIndicator { width: 24px; }
+  .carouselControls { gap: 4px; }
+  .carouselArrows { gap: 4px; }
+  .carouselArrow { width: 40px; }
+}
+@media (max-width: 360px) {
+  .carouselControls { grid-template-columns: 1fr auto; }
+  .slideIndicators { grid-column: 1 / -1; grid-row: 2; }
+}

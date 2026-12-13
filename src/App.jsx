@@ -6,6 +6,8 @@ import RequireAuth from './layouts/RequireAuth';
 import HomePage from './pages/HomePage';
 import StorePage from './pages/StorePage';
 import DealsPage from './pages/DealsPage';
+import NotFoundPage from './pages/NotFoundPage';
+import RecentGameTracker from './widgets/RecentGameTracker';
 import Register from './pages/Register';
 import Login from './pages/Login';
 import Placeholder from './pages/Placeholder';
@@ -16,6 +18,7 @@ import styles from './App.module.css';
 export default function App() {
   return (
     <BrowserRouter>
+      <RecentGameTracker />
       <Routes>
         <Route element={<MainLayout />}>
           <Route path={ROUTES.HOME} element={<HomePage />} />
@@ -23,6 +26,7 @@ export default function App() {
           <Route path={ROUTES.CONTACT} element={<Contact />} />
           <Route path={ROUTES.STORE} element={<StorePage />} />
           <Route path={ROUTES.DEALS} element={<DealsPage />} />
+          <Route path="*" element={<NotFoundPage />} />
 
           <Route element={<GuestOnly />}>
             <Route path={ROUTES.REGISTER} element={<Register />} />
