@@ -1,0 +1,2 @@
+.page { display: grid; gap: 28px; min-width: 0; }
+@media (max-width: 560px) { .page { gap: 20px; } }
