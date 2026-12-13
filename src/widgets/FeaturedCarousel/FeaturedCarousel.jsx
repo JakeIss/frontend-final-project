@@ -2,12 +2,10 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { ROUTES } from '../../constants/routes';
 import { ArrowRightIcon, ChevronLeftIcon, ChevronRightIcon, GamepadIcon, StarIcon } from '../../shared/Icons';
-import { games } from '../../data/games';
 import styles from './FeaturedCarousel.module.css';
 
-const featuredGames = games.filter((game) => game.isFeatured);
-
-export default function FeaturedCarousel() {
+export default function FeaturedCarousel({ games }) {
+  const featuredGames = games.filter((game) => game.isFeatured);
   const [activeIndex, setActiveIndex] = useState(0);
   const [failedCover, setFailedCover] = useState(null);
   const featured = featuredGames[activeIndex];
