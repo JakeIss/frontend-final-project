@@ -1,5 +1,6 @@
 import FeaturedCarousel from '../../widgets/FeaturedCarousel';
 import GameCollection from '../../widgets/GameCollection';
+import RecentlyViewed from '../../widgets/RecentlyViewed';
 import { games } from '../../data/games';
 import { ROUTES } from '../../constants/routes';
 import styles from './HomePage.module.css';
@@ -14,6 +15,7 @@ export default function HomePage() {
       <FeaturedCarousel />
       <GameCollection title="Top rated" games={topRated} />
       <GameCollection title="Special offers" games={deals} browsePath={ROUTES.DEALS} />
+      <RecentlyViewed />
     </div>
   );
 }

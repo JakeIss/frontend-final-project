@@ -1,0 +1,28 @@
+.page { display: grid; place-items: center; min-height: 58vh; padding: 24px 0; }
+.panel {
+  width: min(100%, 620px);
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: clamp(24px, 5vw, 56px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.icon, .code { color: var(--color-accent-text); }
+.code { margin: 0; font-size: clamp(64px, 14vw, 120px); font-weight: 700; line-height: 1; letter-spacing: -.065em; }
+.panel h1 { margin: 0; font-size: clamp(24px, 4vw, 36px); letter-spacing: -.035em; }
+.description { margin: 0; max-width: 38ch; color: var(--color-text-muted); line-height: 1.6; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 10px; }
+.primary, .secondary {
+  min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border: 1px solid transparent; border-radius: var(--radius-md); padding: 10px 16px;
+  font-size: 14px; font-weight: 600; text-decoration: none;
+}
+.primary { background: var(--color-accent); color: var(--color-on-accent); }
+.primary:hover { background: var(--color-accent-hover); }
+.secondary { border-color: var(--color-border); color: var(--color-text); }
+.secondary:hover { border-color: var(--color-accent-text); }
+.actions a:focus-visible { outline: 2px solid var(--color-accent-text); outline-offset: 2px; }
+@media (max-width: 380px) { .actions { width: 100%; } .actions a { width: 100%; } }
