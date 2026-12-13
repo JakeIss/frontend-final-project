@@ -1,9 +1,9 @@
 import { PRICE_OPTIONS, SORT_OPTIONS } from '../../../constants/catalog';
 import styles from './CatalogFilters.module.css';
 
-export default function CatalogFilters({ genres, filters, onChange, onReset, hasFilters }) {
+export default function CatalogFilters({ genres, filters, onChange, onReset, hasFilters, dealsOnly = false }) {
   return (
-    <div className={styles.panel} role="group" aria-label="Catalog filters">
+    <div className={`${styles.panel} ${dealsOnly ? styles.dealsPanel : ''}`} role="group" aria-label="Catalog filters">
       <label className={styles.field}>
         <span>Genre</span>
         <select value={filters.genre} onChange={(event) => onChange('genre', event.target.value)}>
@@ -30,14 +30,14 @@ export default function CatalogFilters({ genres, filters, onChange, onReset, has
         </select>
       </label>
 
-      <label className={styles.sale}>
+      {!dealsOnly && <label className={styles.sale}>
         <input
           type="checkbox"
           checked={filters.sale}
           onChange={(event) => onChange('sale', event.target.checked ? '1' : '')}
         />
         On sale only
-      </label>
+      </label>}
 
       <button type="button" className={styles.reset} disabled={!hasFilters} onClick={onReset}>
         Reset all

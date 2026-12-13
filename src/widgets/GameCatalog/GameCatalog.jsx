@@ -7,14 +7,19 @@ import GameCard from '../../entities/game/GameCard';
 import CatalogFilters from './CatalogFilters';
 import styles from './GameCatalog.module.css';
 
+const deals = games.filter((game) => game.discount > 0)
+  .sort((a, b) => b.discount - a.discount);
 const genres = getGameGenres(games);
+const dealGenres = getGameGenres(deals);
 
-export default function GameCatalog() {
+export default function GameCatalog({ dealsOnly = false }) {
+  const catalog = dealsOnly ? deals : games;
+  const availableGenres = dealsOnly ? dealGenres : genres;
   const [searchParams, setSearchParams] = useSearchParams();
   const searchId = useId();
   const searchValue = searchParams.get('q') ?? '';
-  const filters = getCatalogFilters(searchParams, genres);
-  const visibleGames = filterGames(games, filters);
+  const filters = getCatalogFilters(searchParams, availableGenres);
+  const visibleGames = filterGames(catalog, filters);
   const hasFilters = CATALOG_PARAMS.some((key) => searchParams.has(key));
 
   function updateFilter(key, value) {
@@ -33,8 +38,8 @@ export default function GameCatalog() {
   return (
     <section className={styles.catalog} aria-labelledby="catalog-title">
       <header className={styles.header}>
-        <h1 id="catalog-title">Store</h1>
-        <p>Discover your next favorite game.</p>
+        <h1 id="catalog-title">{dealsOnly ? 'Deals' : 'Store'}</h1>
+        <p>{dealsOnly ? 'Find your next adventure for less.' : 'Discover your next favorite game.'}</p>
       </header>
 
       <label className={styles.search}>
@@ -47,12 +52,13 @@ export default function GameCatalog() {
           onChange={(event) => updateFilter('q', event.target.value)}
         />
         <datalist id={searchId}>
-          {games.map((game) => <option key={game.id} value={game.title} />)}
+          {catalog.map((game) => <option key={game.id} value={game.title} />)}
         </datalist>
       </label>
 
       <CatalogFilters
-        genres={genres}
+        genres={availableGenres}
+        dealsOnly={dealsOnly}
         filters={filters}
         onChange={updateFilter}
         onReset={resetFilters}
@@ -79,7 +85,7 @@ export default function GameCatalog() {
           <h2>No games found</h2>
           <p>Try a different search or change your filters.</p>
           <button type="button" className={styles.clear} onClick={resetFilters}>
-            Show all games
+            {dealsOnly ? 'Show all deals' : 'Show all games'}
           </button>
         </div>
       )}

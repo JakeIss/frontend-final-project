@@ -5,6 +5,7 @@ import GuestOnly from './layouts/GuestOnly';
 import RequireAuth from './layouts/RequireAuth';
 import HomePage from './pages/HomePage';
 import StorePage from './pages/StorePage';
+import DealsPage from './pages/DealsPage';
 import Register from './pages/Register';
 import Login from './pages/Login';
 import Placeholder from './pages/Placeholder';
@@ -21,6 +22,7 @@ export default function App() {
           <Route path={ROUTES.ABOUT} element={<About />} />
           <Route path={ROUTES.CONTACT} element={<Contact />} />
           <Route path={ROUTES.STORE} element={<StorePage />} />
+          <Route path={ROUTES.DEALS} element={<DealsPage />} />
 
           <Route element={<GuestOnly />}>
             <Route path={ROUTES.REGISTER} element={<Register />} />

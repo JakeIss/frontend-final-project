@@ -1,6 +1,7 @@
 import FeaturedCarousel from '../../widgets/FeaturedCarousel';
 import GameCollection from '../../widgets/GameCollection';
 import { games } from '../../data/games';
+import { ROUTES } from '../../constants/routes';
 import styles from './HomePage.module.css';
 
 const topRated = [...games].sort((a, b) => b.rating - a.rating).slice(0, 4);
@@ -12,7 +13,7 @@ export default function HomePage() {
     <div className={styles.page}>
       <FeaturedCarousel />
       <GameCollection title="Top rated" games={topRated} />
-      <GameCollection title="Special offers" games={deals} />
+      <GameCollection title="Special offers" games={deals} browsePath={ROUTES.DEALS} />
     </div>
   );
 }

@@ -67,3 +67,7 @@
   .panel { grid-template-columns: 1fr; }
   .field:nth-child(3) { grid-column: auto; }
 }
+
+@media (min-width: 961px) {
+  .dealsPanel { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; }
+}
