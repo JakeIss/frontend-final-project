@@ -87,3 +87,28 @@
   font-size: 14px;
   line-height: 1.5;
 }
+
+@media (max-width: 900px) {
+  .section {
+    gap: 48px;
+  }
+
+  .mission {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .values {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .title {
+    font-size: 26px;
+  }
+
+  .values {
+    grid-template-columns: 1fr;
+  }
+}

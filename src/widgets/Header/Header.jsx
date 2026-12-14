@@ -13,6 +13,7 @@ import {
   CartIcon,
   UserIcon,
   ChevronDownIcon,
+  MenuIcon,
 } from '../../shared/Icons';
 import styles from './Header.module.css';
 
@@ -23,16 +24,21 @@ function Header() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isNavOpen, setIsNavOpen] = useState(false);
 
+  const headerRef = useRef(null);
   const searchRef = useRef(null);
   const menuRef = useRef(null);
 
+  useClickOutside(headerRef, () => setIsNavOpen(false));
   useClickOutside(searchRef, () => setIsSearchOpen(false));
   useClickOutside(menuRef, () => setIsMenuOpen(false));
 
   // Для гостей защищённые страницы ведут на вход
   const getTarget = (to, requiresAuth) =>
     requiresAuth && !isAuthenticated ? ROUTES.LOGIN : to;
+
+  const closeNav = () => setIsNavOpen(false);
 
   const handleSearchSubmit = (event) => {
     event.preventDefault();
@@ -50,11 +56,18 @@ function Header() {
   const handleLogout = () => {
     logout();
     setIsMenuOpen(false);
+    setIsNavOpen(false);
     navigate(ROUTES.HOME);
   };
 
+  const getNavLinkClass = ({ isActive }) =>
+    `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`;
+
+  const getMobileLinkClass = ({ isActive }) =>
+    `${styles.mobileLink} ${isActive ? styles.navLinkActive : ''}`;
+
   return (
-    <header className={styles.header}>
+    <header className={styles.header} ref={headerRef}>
       <div className={styles.inner}>
         <Logo />
 
@@ -64,9 +77,7 @@ function Header() {
               key={link.label}
               to={getTarget(link.to, link.requiresAuth)}
               end={link.to === ROUTES.HOME}
-              className={({ isActive }) =>
-                `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
-              }
+              className={getNavLinkClass}
             >
               {link.label}
             </NavLink>
@@ -100,7 +111,7 @@ function Header() {
 
           <Link
             to={getTarget(ROUTES.WISHLIST, true)}
-            className={styles.iconButton}
+            className={`${styles.iconButton} ${styles.desktopOnly}`}
             aria-label="Wishlist"
           >
             <HeartIcon />
@@ -108,7 +119,7 @@ function Header() {
 
           <Link
             to={getTarget(ROUTES.CART, true)}
-            className={styles.iconButton}
+            className={`${styles.iconButton} ${styles.desktopOnly}`}
             aria-label="Cart"
           >
             <CartIcon />
@@ -117,7 +128,10 @@ function Header() {
           <ThemeSwitcher />
 
           {isAuthenticated ? (
-            <div className={styles.profile} ref={menuRef}>
+            <div
+              className={`${styles.profile} ${styles.desktopOnly}`}
+              ref={menuRef}
+            >
               <button
                 type="button"
                 className={styles.profileButton}
@@ -164,7 +178,7 @@ function Header() {
               )}
             </div>
           ) : (
-            <div className={styles.authButtons}>
+            <div className={`${styles.authButtons} ${styles.desktopOnly}`}>
               <Link to={ROUTES.LOGIN} className={styles.loginButton}>
                 Log in
               </Link>
@@ -173,8 +187,94 @@ function Header() {
               </Link>
             </div>
           )}
+
+          <button
+            type="button"
+            className={`${styles.iconButton} ${styles.burger}`}
+            onClick={() => setIsNavOpen((prev) => !prev)}
+            aria-label={isNavOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isNavOpen}
+          >
+            {isNavOpen ? <CloseIcon /> : <MenuIcon />}
+          </button>
         </div>
       </div>
+
+      {isNavOpen && (
+        <div className={styles.mobilePanel}>
+          <nav className={styles.mobileNav} aria-label="Mobile navigation">
+            {NAV_LINKS.map((link) => (
+              <NavLink
+                key={link.label}
+                to={getTarget(link.to, link.requiresAuth)}
+                end={link.to === ROUTES.HOME}
+                className={getMobileLinkClass}
+                onClick={closeNav}
+              >
+                {link.label}
+              </NavLink>
+            ))}
+            <NavLink
+              to={getTarget(ROUTES.WISHLIST, true)}
+              className={getMobileLinkClass}
+              onClick={closeNav}
+            >
+              Wishlist
+            </NavLink>
+            <NavLink
+              to={getTarget(ROUTES.CART, true)}
+              className={getMobileLinkClass}
+              onClick={closeNav}
+            >
+              Cart
+            </NavLink>
+          </nav>
+
+          {isAuthenticated ? (
+            <div className={styles.mobileAccount}>
+              <p className={styles.mobileUser}>{user.nickname}</p>
+              <Link
+                to={ROUTES.PROFILE}
+                className={styles.mobileLink}
+                onClick={closeNav}
+              >
+                Profile
+              </Link>
+              <Link
+                to={ROUTES.PROFILE}
+                className={styles.mobileLink}
+                onClick={closeNav}
+              >
+                Settings
+              </Link>
+              <button
+                type="button"
+                className={`${styles.mobileLink} ${styles.mobileLogout}`}
+                onClick={handleLogout}
+              >
+                Log out
+              </button>
+            </div>
+          ) : (
+            <div className={styles.mobileAuth}>
+              <Link
+                to={ROUTES.LOGIN}
+                className={styles.loginButton}
+                onClick={closeNav}
+              >
+                Log in
+              </Link>
+              <Link
+                to={ROUTES.REGISTER}
+                className={styles.signupButton}
+                onClick={closeNav}
+              >
+                Sign up
+              </Link>
+            </div>
+          )}
+        </div>
+      )}
     </header>
   );
 }

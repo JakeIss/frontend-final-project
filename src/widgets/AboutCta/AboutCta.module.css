@@ -26,3 +26,17 @@
   justify-content: center;
   gap: 12px;
 }
+
+@media (max-width: 600px) {
+  .cta {
+    padding: 48px 16px;
+  }
+
+  .title {
+    font-size: 26px;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+}

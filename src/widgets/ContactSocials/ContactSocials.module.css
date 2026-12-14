@@ -75,3 +75,13 @@
   font-size: 14px;
   line-height: 1.5;
 }
+
+@media (max-width: 600px) {
+  .title {
+    font-size: 26px;
+  }
+
+  .list {
+    grid-template-columns: 1fr;
+  }
+}
