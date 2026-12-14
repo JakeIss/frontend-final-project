@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/api/games/:id", "destination": "/api/games?id=:id" },
+    { "source": "/:path((?!api/).*)", "destination": "/index.html" }
+  ]
+}
