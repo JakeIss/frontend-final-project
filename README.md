@@ -19,7 +19,15 @@ A responsive game storefront built with React for the SFT6311 Front-end Developm
 
 SavePoint helps PC players discover games, compare prices and discounts, and keep track of titles they are interested in. It is an educational prototype inspired by digital game stores, with a simulated account system and a read-only mock REST API.
 
-**Live demo:** DEPLOYMENT_URL_PENDING
+**Live demo:** https://savepoint-jade.vercel.app
+
+## Screenshots
+
+Earlier development screenshots of the home page in both themes; navigation may differ from the current build.
+
+| Dark mode | Light mode |
+| --- | --- |
+| ![SavePoint home page in dark mode](docs/screenshots/home-dark.webp) | ![SavePoint home page in light mode](docs/screenshots/home-light.webp) |
 
 ## Features
 
