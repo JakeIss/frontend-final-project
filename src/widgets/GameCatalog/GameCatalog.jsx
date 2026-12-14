@@ -1,20 +1,30 @@
-import { useId } from 'react';
+import { memo, useId, useMemo } from 'react';
 import { useSearchParams } from 'react-router';
-import { CATALOG_PARAMS } from '../../constants/catalog';
+import { CATALOG_PARAMS, SEARCH_DEBOUNCE_MS } from '../../constants/catalog';
+import useDebouncedValue from '../../hooks/useDebouncedValue';
 import { filterGames, getCatalogFilters, getGameGenres } from '../../utils/catalog';
 import GameCard from '../../entities/game/GameCard';
 import CatalogFilters from './CatalogFilters';
 import styles from './GameCatalog.module.css';
 
+const MemoizedGameCard = memo(GameCard);
+
 export default function GameCatalog({ games, dealsOnly = false }) {
-  const catalog = dealsOnly ? games.filter((game) => game.discount > 0)
-    .sort((a, b) => b.discount - a.discount) : games;
-  const availableGenres = getGameGenres(catalog);
+  const catalog = useMemo(() => (dealsOnly
+    ? games.filter((game) => game.discount > 0).sort((a, b) => b.discount - a.discount)
+    : games), [games, dealsOnly]);
+  const availableGenres = useMemo(() => getGameGenres(catalog), [catalog]);
   const [searchParams, setSearchParams] = useSearchParams();
   const searchId = useId();
   const searchValue = searchParams.get('q') ?? '';
   const filters = getCatalogFilters(searchParams, availableGenres);
-  const visibleGames = filterGames(catalog, filters);
+  const { q, genre, price, sale, sort } = filters;
+  const debouncedQuery = useDebouncedValue(q, SEARCH_DEBOUNCE_MS);
+  const appliedQuery = q ? debouncedQuery : '';
+  const isSearching = q !== appliedQuery;
+  const visibleGames = useMemo(() => filterGames(catalog, {
+    q: appliedQuery, genre, price, sale, sort,
+  }), [catalog, appliedQuery, genre, price, sale, sort]);
   const hasFilters = CATALOG_PARAMS.some((key) => searchParams.has(key));
 
   function updateFilter(key, value) {
@@ -62,7 +72,9 @@ export default function GameCatalog({ games, dealsOnly = false }) {
 
       <div className={styles.toolbar}>
         <p role="status">
-          {filters.q ? `${visibleGames.length} results for “${filters.q}”` : `${visibleGames.length} games`}
+          {isSearching ? 'Updating search results...' : (appliedQuery
+            ? `${visibleGames.length} results for “${appliedQuery}”`
+            : `${visibleGames.length} games`)}
         </p>
         {filters.q && (
           <button type="button" className={styles.clear} onClick={() => updateFilter('q', '')}>
@@ -72,10 +84,10 @@ export default function GameCatalog({ games, dealsOnly = false }) {
       </div>
 
       {visibleGames.length > 0 ? (
-        <div className={styles.grid}>
-          {visibleGames.map((game) => <GameCard key={game.id} game={game} />)}
+        <div className={styles.grid} aria-busy={isSearching}>
+          {visibleGames.map((game) => <MemoizedGameCard key={game.id} game={game} />)}
         </div>
-      ) : (
+      ) : !isSearching && (
         <div className={styles.empty}>
           <h2>No games found</h2>
           <p>Try a different search or change your filters.</p>

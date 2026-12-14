@@ -16,3 +16,5 @@ export const SORT_OPTIONS = [
 ];
 
 export const CATALOG_PARAMS = ['q', 'genre', 'price', 'sale', 'sort'];
+
+export const SEARCH_DEBOUNCE_MS = 250;
