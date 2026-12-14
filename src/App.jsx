@@ -9,15 +9,14 @@ import StorePage from './pages/StorePage';
 import DealsPage from './pages/DealsPage';
 import NotFoundPage from './pages/NotFoundPage';
 import RecentGameTracker from './widgets/RecentGameTracker';
-import Register from './pages/Register';
-import Login from './pages/Login';
-import About from './pages/About';
-import Contact from './pages/Contact';
+import Register from './pages/RegisterPage';
+import Login from './pages/LoginPage';
+import About from './pages/AboutPage';
+import Contact from './pages/ContactPage';
 import GamePage from './pages/GamePage';
 import WishlistPage from './pages/WishlistPage';
 import CartPage from './pages/CartPage';
 import LibraryPage from './pages/LibraryPage';
-import styles from './App.module.css';
 import './App.module.css';
 
 export default function App() {
