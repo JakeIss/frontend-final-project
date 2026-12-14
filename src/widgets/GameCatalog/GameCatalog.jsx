@@ -2,6 +2,7 @@ import { memo, useId, useMemo } from 'react';
 import { useSearchParams } from 'react-router';
 import { CATALOG_PARAMS, SEARCH_DEBOUNCE_MS } from '../../constants/catalog';
 import useDebouncedValue from '../../hooks/useDebouncedValue';
+import useWishlistActions from '../../hooks/useWishlistActions';
 import { filterGames, getCatalogFilters, getGameGenres } from '../../utils/catalog';
 import GameCard from '../../entities/game/GameCard';
 import CatalogFilters from './CatalogFilters';
@@ -15,6 +16,7 @@ export default function GameCatalog({ games, dealsOnly = false }) {
     : games), [games, dealsOnly]);
   const availableGenres = useMemo(() => getGameGenres(catalog), [catalog]);
   const [searchParams, setSearchParams] = useSearchParams();
+  const { isWishlisted, onToggleWishlist } = useWishlistActions();
   const searchId = useId();
   const searchValue = searchParams.get('q') ?? '';
   const filters = getCatalogFilters(searchParams, availableGenres);
@@ -90,7 +92,14 @@ export default function GameCatalog({ games, dealsOnly = false }) {
 
       {visibleGames.length > 0 ? (
         <div className={styles.grid} aria-busy={isSearching}>
-          {visibleGames.map((game) => <MemoizedGameCard key={game.id} game={game} />)}
+          {visibleGames.map((game) => (
+            <MemoizedGameCard
+              key={game.id}
+              game={game}
+              isWishlisted={isWishlisted(game.id)}
+              onToggleWishlist={onToggleWishlist}
+            />
+          ))}
         </div>
       ) : !isSearching && (
         <div className={styles.empty}>

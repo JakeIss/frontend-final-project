@@ -13,6 +13,7 @@ import {
   HeartIcon,
   StarIcon,
 } from '../../shared/Icons';
+import { useWishlist } from '../../context/WishlistContext';
 import styles from './GameHero.module.css';
 
 const formatPrice = (value) => `$${value.toFixed(2)}`;
@@ -33,7 +34,8 @@ export default function GameHero({ game }) {
   const navigate = useNavigate();
   const location = useLocation();
   const [failedCover, setFailedCover] = useState(null);
-  const [isWishlisted, setIsWishlisted] = useState(false);
+  const { isWishlisted: checkWishlisted, toggleWishlist } = useWishlist();
+  const isWishlisted = checkWishlisted(game.id);
 
   const price = getGamePrice(game);
   const releaseDate = formatDate(game.releaseDate);
@@ -55,10 +57,7 @@ export default function GameHero({ game }) {
   }
 
   function handleToggleWishlist() {
-    requireAuth(() => {
-      // TODO: подключить WishlistContext
-      setIsWishlisted((value) => !value);
-    });
+    requireAuth(() => toggleWishlist(game.id));
   }
 
   return (

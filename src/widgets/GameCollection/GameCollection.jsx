@@ -1,12 +1,14 @@
 import { useId } from 'react';
 import { Link } from 'react-router';
 import { ROUTES } from '../../constants/routes';
+import useWishlistActions from '../../hooks/useWishlistActions';
 import { ArrowRightIcon } from '../../shared/Icons';
 import GameCard from '../../entities/game/GameCard';
 import styles from './GameCollection.module.css';
 
 export default function GameCollection({ title, games, browsePath = ROUTES.STORE }) {
   const headingId = useId();
+  const { isWishlisted, onToggleWishlist } = useWishlistActions();
 
   return (
     <section className={styles.section} aria-labelledby={headingId}>
@@ -15,7 +17,14 @@ export default function GameCollection({ title, games, browsePath = ROUTES.STORE
         <Link to={browsePath}>Browse all <ArrowRightIcon size={16} /></Link>
       </div>
       <div className={styles.grid}>
-        {games.map((game) => <GameCard key={game.id} game={game} />)}
+        {games.map((game) => (
+          <GameCard
+            key={game.id}
+            game={game}
+            isWishlisted={isWishlisted(game.id)}
+            onToggleWishlist={onToggleWishlist}
+          />
+        ))}
       </div>
     </section>
   );
