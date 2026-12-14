@@ -40,3 +40,9 @@
 @media (max-width: 360px) {
   .grid { grid-template-columns: 1fr; }
 }
+
+/* SavePoint narrow collections */
+@media (max-width: 400px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .sectionHeader > * { min-width: 0; overflow-wrap: anywhere; }
+}

@@ -71,3 +71,10 @@
 @media (min-width: 961px) {
   .dealsPanel { grid-template-columns: repeat(3, minmax(0, 1fr)) auto; }
 }
+
+/* SavePoint narrow filters */
+@media (max-width: 400px) {
+  .panel { grid-template-columns: minmax(0, 1fr); }
+  .field:nth-child(3) { grid-column: auto; }
+  .reset { white-space: normal; }
+}

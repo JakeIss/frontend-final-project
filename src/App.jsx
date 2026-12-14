@@ -16,7 +16,7 @@ import About from './pages/About';
 import Contact from './pages/Contact';
 import GamePage from './pages/GamePage';
 import WishlistPage from './pages/WishlistPage';
-import styles from './App.module.css';
+import './App.module.css';
 import './App.module.css';
 
 export default function App() {
