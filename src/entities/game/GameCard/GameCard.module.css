@@ -174,6 +174,13 @@
   outline-offset: -3px;
 }
 
+.cart:disabled {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-success);
+  cursor: default;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .card, .cover {
     transition: none;

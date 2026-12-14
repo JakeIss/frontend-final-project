@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { useLocation, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import { ROUTES } from '../../constants/routes';
 import { useAuth } from '../../context/AuthContext';
 import { getGamePrice } from '../../utils/catalog';
-import { isInLibrary } from '../../utils/library';
+import { useCart } from '../../context/CartContext';
+import { useLibrary } from '../../context/LibraryContext';
 import {
   CalendarIcon,
   CartIcon,
@@ -39,7 +40,10 @@ export default function GameHero({ game }) {
 
   const price = getGamePrice(game);
   const releaseDate = formatDate(game.releaseDate);
-  const owned = isInLibrary(game);
+  const { isInCart, addToCart } = useCart();
+  const { isInLibrary } = useLibrary();
+  const owned = isInLibrary(game.id);
+  const inCart = isInCart(game.id);
 
   // Гость уходит на вход, после входа вернётся на эту страницу
   function requireAuth(action) {
@@ -51,9 +55,7 @@ export default function GameHero({ game }) {
   }
 
   function handleAddToCart() {
-    requireAuth(() => {
-      // TODO: подключить CartContext
-    });
+    requireAuth(() => addToCart(game.id));
   }
 
   function handleToggleWishlist() {
@@ -116,19 +118,25 @@ export default function GameHero({ game }) {
               <span className={styles.owned}>
                 <CheckIcon size={18} /> In library
               </span>
+            ) : inCart ? (
+              <Link to={ROUTES.CART} className={styles.inCart}>
+                <CheckIcon size={18} /> In cart
+              </Link>
             ) : (
               <button type="button" className={styles.primary} onClick={handleAddToCart}>
                 <CartIcon /> Add to cart
               </button>
             )}
-            <button
-              type="button"
-              className={styles.secondary}
-              onClick={handleToggleWishlist}
-              aria-pressed={isWishlisted}
-            >
-              <HeartIcon /> {isWishlisted ? 'In wishlist' : 'Add to wishlist'}
-            </button>
+            {!owned && (
+              <button
+                type="button"
+                className={styles.secondary}
+                onClick={handleToggleWishlist}
+                aria-pressed={isWishlisted}
+              >
+                <HeartIcon /> {isWishlisted ? 'In wishlist' : 'Add to wishlist'}
+              </button>
+            )}
           </div>
         </div>
 

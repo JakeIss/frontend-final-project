@@ -1,6 +1,7 @@
 import { createContext, useContext, useState } from 'react';
 import { WISHLIST_STORAGE_PREFIX } from '../constants/wishlist';
 import { useAuth } from './AuthContext';
+import { useLibrary } from './LibraryContext';
 
 const WishlistContext = createContext(null);
 
@@ -29,6 +30,7 @@ function writeItems(email, items) {
 
 export function WishlistProvider({ children }) {
   const { user } = useAuth();
+  const { isInLibrary } = useLibrary();
   const email = user?.email ?? null;
 
   const [state, setState] = useState(() => ({ email, items: readItems(email) }));
@@ -50,9 +52,13 @@ export function WishlistProvider({ children }) {
     return items.some((item) => item.id === id);
   }
 
+  // Купленную игру в виш-лист добавить нельзя
   function addToWishlist(id) {
-    if (!email || isWishlisted(id)) return;
-    update((current) => [...current, { id, addedAt: Date.now() }]);
+    if (!email || isInLibrary(id)) return false;
+    if (!isWishlisted(id)) {
+      update((current) => [...current, { id, addedAt: Date.now() }]);
+    }
+    return true;
   }
 
   function removeFromWishlist(id) {

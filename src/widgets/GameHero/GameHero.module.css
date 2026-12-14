@@ -209,6 +209,30 @@
   overflow-wrap: anywhere;
 }
 
+.inCart {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  color: var(--color-accent-text);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.inCart:focus-visible {
+  outline: 2px solid var(--color-accent-text);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .inCart { width: 100%; }
+}
+
 @media (max-width: 760px) {
   .hero { grid-template-columns: 1fr; }
   .artwork { max-width: 260px; }
