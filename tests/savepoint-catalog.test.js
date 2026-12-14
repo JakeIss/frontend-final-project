@@ -1,4 +1,4 @@
-import test from 'node:test';
+import { test } from 'vitest';
 import assert from 'node:assert/strict';
 import { games } from '../src/data/games.js';
 import { filterGames, getCatalogFilters, getGameGenres, getGamePrice } from '../src/utils/catalog.js';
