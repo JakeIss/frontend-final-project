@@ -3,3 +3,15 @@
   flex-direction: column;
   gap: 112px;
 }
+
+@media (max-width: 900px) {
+  .page {
+    gap: 80px;
+  }
+}
+
+@media (max-width: 600px) {
+  .page {
+    gap: 56px;
+  }
+}

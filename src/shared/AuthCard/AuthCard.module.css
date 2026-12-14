@@ -37,3 +37,14 @@
 .footer a:hover {
   text-decoration: underline;
 }
+
+@media (max-width: 600px) {
+  .card {
+    margin: 16px auto;
+    padding: 24px 20px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+}
