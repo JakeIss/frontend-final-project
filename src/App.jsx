@@ -1,3 +1,4 @@
+import ProfilePage from './pages/ProfilePage';
 import { BrowserRouter, Routes, Route } from 'react-router';
 import { ROUTES } from './constants/routes';
 import MainLayout from './layouts/MainLayout';
@@ -37,7 +38,7 @@ export default function App() {
             <Route path={ROUTES.LIBRARY} element={<Placeholder title="Library" />} />
             <Route path={ROUTES.WISHLIST} element={<Placeholder title="Wishlist" />} />
             <Route path={ROUTES.CART} element={<Placeholder title="Cart" />} />
-            <Route path={ROUTES.PROFILE} element={<Placeholder title="Profile" />} />
+            <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
           </Route>
         </Route>
       </Routes>

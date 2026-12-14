@@ -1,3 +1,4 @@
+import { validateNickname } from '../utils/validators';
 import { createContext, useContext, useState } from 'react';
 import { USERS_STORAGE_KEY, SESSION_STORAGE_KEY } from '../constants/auth';
 import { AUTH_ERRORS } from '../constants/authMessages';
@@ -74,6 +75,25 @@ export function AuthProvider({ children }) {
     return { ok: true };
   }
 
+  function updateNickname(value) {
+    if (!user) return { ok: false, error: 'Please log in again.' };
+    const error = validateNickname(value);
+    if (error) return { ok: false, error };
+    const nickname = value.trim();
+    try {
+      const users = readUsers();
+      const index = users.findIndex((item) => item.email === user.email);
+      if (index === -1) return { ok: false, error: 'Account not found. Please log in again.' };
+      const updated = { ...users[index], nickname };
+      users[index] = updated;
+      localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+      setUser(toPublicUser(updated));
+      return { ok: true };
+    } catch {
+      return { ok: false, error: 'Unable to save profile. Please try again.' };
+    }
+  }
+
   function logout() {
     try {
       localStorage.removeItem(SESSION_STORAGE_KEY);
@@ -85,7 +105,7 @@ export function AuthProvider({ children }) {
 
   return (
     <AuthContext.Provider
-      value={{ user, isAuthenticated: Boolean(user), register, login, logout }}
+      value={{ user, isAuthenticated: Boolean(user), register, login, logout, updateNickname }}
     >
       {children}
     </AuthContext.Provider>
