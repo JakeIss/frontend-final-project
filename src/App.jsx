@@ -16,6 +16,8 @@ import About from './pages/About';
 import Contact from './pages/Contact';
 import GamePage from './pages/GamePage';
 import WishlistPage from './pages/WishlistPage';
+import CartPage from './pages/CartPage';
+import LibraryPage from './pages/LibraryPage';
 import styles from './App.module.css';
 import './App.module.css';
 
@@ -39,9 +41,9 @@ export default function App() {
           </Route>
 
           <Route element={<RequireAuth />}>
-            <Route path={ROUTES.LIBRARY} element={<Placeholder title="Library" />} />
+            <Route path={ROUTES.LIBRARY} element={<LibraryPage />} />
             <Route path={ROUTES.WISHLIST} element={<WishlistPage />} />
-            <Route path={ROUTES.CART} element={<Placeholder title="Cart" />} />
+            <Route path={ROUTES.CART} element={<CartPage />} />
             <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
           </Route>
         </Route>

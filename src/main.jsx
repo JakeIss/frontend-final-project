@@ -10,14 +10,23 @@ import App from './App.jsx';
 import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider } from './context/AuthContext';
 import { WishlistProvider } from './context/WishlistContext';
+import { LibraryProvider } from './context/LibraryContext';
+import { CartProvider } from './context/CartContext';
+import { PlayingProvider } from './context/PlayingContext';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <ThemeProvider>
       <AuthProvider>
-        <WishlistProvider>
-          <App />
-        </WishlistProvider>
+        <LibraryProvider>
+          <WishlistProvider>
+            <CartProvider>
+              <PlayingProvider>
+                <App />
+              </PlayingProvider>
+            </CartProvider>
+          </WishlistProvider>
+        </LibraryProvider>
       </AuthProvider>
     </ThemeProvider>
   </StrictMode>,

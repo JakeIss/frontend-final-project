@@ -57,3 +57,7 @@ export function TrashIcon(props) {
     </Icon>
   );
 }
+
+export function PlayIcon(props) {
+  return <Icon {...props}><path d="M7 4.5v15l12-7.5-12-7.5Z" /></Icon>;
+}
