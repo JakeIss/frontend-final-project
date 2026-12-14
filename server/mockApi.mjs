@@ -1,8 +1,14 @@
 import { createServer } from 'node:http';
 import { games } from '../src/data/games.js';
+import { gameDetails } from '../src/data/gameDetails.js';
+
+// Screenshots and system requirements live in a generated file (see scripts/fetchSteamDetails.mjs).
+function withDetails(list) {
+  return list.map((game) => ({ ...game, ...(gameDetails[game.id] ?? {}) }));
+}
 
 // In-memory mock API for the course project. The existing catalog is its seed data.
-export function createMockApi(catalog = games) {
+export function createMockApi(catalog = withDetails(games)) {
   return createServer((request, response) => {
     function send(status, data) {
       response.writeHead(status, {

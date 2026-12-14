@@ -8,6 +8,7 @@
     "start": "npm run dev",
     "build": "vite build",
     "preview": "vite preview",
+    "fetch:steam": "node scripts/fetchSteamDetails.mjs",
     "test": "vitest run",
     "lint": "eslint ."
   },

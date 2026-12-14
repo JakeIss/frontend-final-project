@@ -14,6 +14,8 @@ import Login from './pages/Login';
 import Placeholder from './pages/Placeholder';
 import About from './pages/About';
 import Contact from './pages/Contact';
+import GamePage from './pages/GamePage';
+import styles from './App.module.css';
 import './App.module.css';
 
 export default function App() {
@@ -26,6 +28,7 @@ export default function App() {
           <Route path={ROUTES.ABOUT} element={<About />} />
           <Route path={ROUTES.CONTACT} element={<Contact />} />
           <Route path={ROUTES.STORE} element={<StorePage />} />
+          <Route path={ROUTES.GAME} element={<GamePage />} />
           <Route path={ROUTES.DEALS} element={<DealsPage />} />
           <Route path="*" element={<NotFoundPage />} />
 

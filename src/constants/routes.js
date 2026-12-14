@@ -10,4 +10,9 @@ export const ROUTES = {
   CONTACT: '/contact',
   LOGIN: '/login',
   REGISTER: '/register',
+  GAME: '/games/:id',
 };
+
+export function getGamePath(id) {
+  return `/games/${id}`;
+}
