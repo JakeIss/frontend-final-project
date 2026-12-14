@@ -5,7 +5,7 @@ import { useAuth } from '../../context/AuthContext';
 import { validateLoginForm } from '../../utils/validators';
 import AuthForm from '../../widgets/AuthForm';
 
-function Login() {
+function LoginPage() {
   const { login } = useAuth();
   const location = useLocation();
 
@@ -29,4 +29,4 @@ function Login() {
   );
 }
 
-export default Login;
+export default LoginPage;

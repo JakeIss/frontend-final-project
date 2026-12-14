@@ -7,7 +7,7 @@ import { useAuth } from '../../context/AuthContext';
 import { validateRegisterForm } from '../../utils/validators';
 import AuthForm from '../../widgets/AuthForm';
 
-function Register() {
+function RegisterPage() {
   const { register } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -38,4 +38,4 @@ function Register() {
   );
 }
 
-export default Register;
+export default RegisterPage;
