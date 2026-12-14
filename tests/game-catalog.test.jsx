@@ -3,6 +3,9 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import { expect, test, vi } from 'vitest';
 import GameCatalog from '../src/widgets/GameCatalog';
+import { ThemeProvider } from '../src/context/ThemeContext';
+import { AuthProvider } from '../src/context/AuthContext';
+import { WishlistProvider } from '../src/context/WishlistContext';
 
 // Isolate catalog filtering from the game card's cart and wishlist dependencies.
 vi.mock('../src/entities/game/GameCard', () => ({
@@ -15,7 +18,17 @@ const games = [
 ];
 
 function renderCatalog(props = {}) {
-  return render(<MemoryRouter><GameCatalog games={games} {...props} /></MemoryRouter>);
+  return render(
+    <ThemeProvider>
+      <AuthProvider>
+        <WishlistProvider>
+          <MemoryRouter>
+            <GameCatalog games={games} {...props} />
+          </MemoryRouter>
+        </WishlistProvider>
+      </AuthProvider>
+    </ThemeProvider>,
+  );
 }
 
 test('typing a search filters the catalog and clearing it restores games', async () => {

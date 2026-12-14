@@ -216,3 +216,11 @@
   .carouselControls { grid-template-columns: 1fr auto; }
   .slideIndicators { grid-column: 1 / -1; grid-row: 2; }
 }
+
+/* SavePoint narrow carousel */
+@media (max-width: 400px) {
+  .carouselControls { grid-template-columns: minmax(0, 1fr) auto; }
+  .slideIndicators { grid-column: 1 / -1; grid-row: 2; }
+  .actions { min-width: 0; }
+  .actions a { min-width: 0; text-align: center; overflow-wrap: anywhere; }
+}

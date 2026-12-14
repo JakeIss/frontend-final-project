@@ -102,3 +102,9 @@
   outline: 2px solid var(--color-accent-text);
   outline-offset: 2px;
 }
+
+/* SavePoint narrow catalog */
+@media (max-width: 400px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .toolbar > * { min-width: 0; }
+}

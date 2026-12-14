@@ -88,7 +88,7 @@ function Header() {
           <div className={styles.search} ref={searchRef}>
             {isSearchOpen && (
               <form onSubmit={handleSearchSubmit} className={styles.searchForm}>
-                <input
+                <input aria-label="Search games"
                   type="text"
                   className={styles.searchInput}
                   placeholder="Search games..."
@@ -137,7 +137,6 @@ function Header() {
                 className={styles.profileButton}
                 onClick={() => setIsMenuOpen((prev) => !prev)}
                 aria-label="Open profile menu"
-                aria-haspopup="menu"
                 aria-expanded={isMenuOpen}
               >
                 <span className={styles.avatar}>
@@ -159,13 +158,6 @@ function Header() {
                     onClick={() => setIsMenuOpen(false)}
                   >
                     Profile
-                  </Link>
-                  <Link
-                    to={ROUTES.PROFILE}
-                    className={styles.dropdownItem}
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    Settings
                   </Link>
                   <button
                     type="button"
@@ -239,13 +231,6 @@ function Header() {
                 onClick={closeNav}
               >
                 Profile
-              </Link>
-              <Link
-                to={ROUTES.PROFILE}
-                className={styles.mobileLink}
-                onClick={closeNav}
-              >
-                Settings
               </Link>
               <button
                 type="button"
