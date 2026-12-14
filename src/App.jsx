@@ -13,7 +13,7 @@ import Login from './pages/Login';
 import Placeholder from './pages/Placeholder';
 import About from './pages/About';
 import Contact from './pages/Contact';
-import styles from './App.module.css';
+import './App.module.css';
 
 export default function App() {
   return (
