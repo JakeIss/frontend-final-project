@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
-import { GamepadIcon, HeartIcon, CartIcon, StarIcon } from '../../../shared/Icons';
+import { GamepadIcon, HeartIcon, CartIcon, StarIcon, CheckIcon } from '../../../shared/Icons';
 import { getGamePrice } from '../../../utils/catalog';
 import styles from './GameCard.module.css';
 
@@ -10,6 +10,8 @@ export default function GameCard({
   onAddToCart,
   onToggleWishlist,
   isWishlisted = false,
+  isInCart = false,
+  isOwned = false,
 }) {
   const [failedCover, setFailedCover] = useState(null);
   const price = getGamePrice(game);
@@ -35,7 +37,7 @@ export default function GameCard({
           )}
         </Link>
         {game.discount > 0 && <span className={styles.discount}>-{game.discount}%</span>}
-        {onToggleWishlist && (
+        {onToggleWishlist && !isOwned && (
           <button
             type="button"
             className={styles.wishlist}
@@ -62,10 +64,17 @@ export default function GameCard({
             <button
               type="button"
               className={styles.cart}
-              aria-label={`Add ${game.title} to cart`}
+              aria-label={
+                isOwned
+                  ? `${game.title} is in your library`
+                  : isInCart
+                    ? `${game.title} is in your cart`
+                    : `Add ${game.title} to cart`
+              }
+              disabled={isInCart || isOwned}
               onClick={() => onAddToCart(game.id)}
             >
-              <CartIcon />
+              {isInCart || isOwned ? <CheckIcon /> : <CartIcon />}
             </button>
           )}
         </div>

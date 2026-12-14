@@ -4,6 +4,7 @@ import { ROUTES } from '../../constants/routes';
 import { NAV_LINKS } from '../../constants/navigation';
 import { useAuth } from '../../context/AuthContext';
 import useClickOutside from '../../hooks/useClickOutside';
+import { useCart } from '../../context/CartContext';
 import Logo from '../../shared/Logo';
 import ThemeSwitcher from '../../shared/ThemeSwitcher';
 import {
@@ -19,6 +20,10 @@ import styles from './Header.module.css';
 
 function Header() {
   const { user, isAuthenticated, logout } = useAuth();
+  const { count: cartCount } = useCart();
+  const cartLabel = cartCount > 0
+    ? `Cart, ${cartCount} ${cartCount === 1 ? 'game' : 'games'}`
+    : 'Cart';
 
   const navigate = useNavigate();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -119,10 +124,12 @@ function Header() {
 
           <Link
             to={getTarget(ROUTES.CART, true)}
-            className={`${styles.iconButton} ${styles.desktopOnly}`}
-            aria-label="Cart"
+            className={`${styles.iconButton} ${styles.desktopOnly} ${styles.cartLink}`}
+            aria-label={cartLabel}
+            title={cartLabel}
           >
             <CartIcon />
+            {cartCount > 0 && <span className={styles.badge}>{cartCount}</span>}
           </Link>
 
           <ThemeSwitcher />
@@ -218,7 +225,7 @@ function Header() {
               className={getMobileLinkClass}
               onClick={closeNav}
             >
-              Cart
+              Cart{cartCount > 0 ? ` (${cartCount})` : ''}
             </NavLink>
           </nav>
 

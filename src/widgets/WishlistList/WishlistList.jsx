@@ -3,13 +3,14 @@ import { Link } from 'react-router';
 import { ROUTES } from '../../constants/routes';
 import { WISHLIST_DEFAULT_SORT, WISHLIST_SORT_OPTIONS } from '../../constants/wishlist';
 import { useWishlist } from '../../context/WishlistContext';
-import { addToCart } from '../../utils/cart';
+import { useCart } from '../../context/CartContext';
 import { filterGames } from '../../utils/catalog';
 import WishlistItem from '../../entities/game/WishlistItem';
 import styles from './WishlistList.module.css';
 
 export default function WishlistList({ games }) {
   const { items, removeFromWishlist, removeManyFromWishlist } = useWishlist();
+  const { addToCart, addManyToCart } = useCart();
   const [sort, setSort] = useState(WISHLIST_DEFAULT_SORT);
 
   const wishlistGames = useMemo(() => {
@@ -33,7 +34,7 @@ export default function WishlistList({ games }) {
   }
 
   function handleAddAll() {
-    const added = wishlistGames.filter((game) => addToCart(game.id)).map((game) => game.id);
+    const added = addManyToCart(wishlistGames.map((game) => game.id));
     if (added.length > 0) removeManyFromWishlist(added);
   }
 
