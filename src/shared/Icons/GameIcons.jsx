@@ -32,3 +32,20 @@ export function GamepadIcon(props) {
     </Icon>
   );
 }
+
+export function CalendarIcon(props) {
+  return (
+    <Icon {...props}>
+      <rect x="3" y="4" width="18" height="18" rx="2" />
+      <path d="M16 2v4M8 2v4M3 10h18" />
+    </Icon>
+  );
+}
+
+export function CodeIcon(props) {
+  return <Icon {...props}><path d="m16 18 6-6-6-6M8 6l-6 6 6 6" /></Icon>;
+}
+
+export function CheckIcon(props) {
+  return <Icon {...props}><path d="m5 12 5 5L20 7" /></Icon>;
+}
