@@ -11,7 +11,6 @@ import NotFoundPage from './pages/NotFoundPage';
 import RecentGameTracker from './widgets/RecentGameTracker';
 import Register from './pages/Register';
 import Login from './pages/Login';
-import Placeholder from './pages/Placeholder';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import GamePage from './pages/GamePage';
