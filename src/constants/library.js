@@ -1,0 +1,1 @@
+export const LIBRARY_STORAGE_PREFIX = 'game-store-library:';
