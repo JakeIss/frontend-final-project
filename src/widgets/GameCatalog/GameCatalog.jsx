@@ -62,13 +62,18 @@ export default function GameCatalog({ games, dealsOnly = false }) {
       </label>
 
       <CatalogFilters
-        genres={availableGenres}
         dealsOnly={dealsOnly}
         filters={filters}
         onChange={updateFilter}
         onReset={resetFilters}
         hasFilters={hasFilters}
-      />
+      >
+        <CatalogFilters.Genre genres={availableGenres} />
+        <CatalogFilters.Price />
+        <CatalogFilters.Sort />
+        {!dealsOnly && <CatalogFilters.Sale />}
+        <CatalogFilters.Reset />
+      </CatalogFilters>
 
       <div className={styles.toolbar}>
         <p role="status">
